@@ -1,0 +1,7 @@
+# Dependencies are declared in pyproject.toml (the source of truth).
+# Install the project — and its pinned-floor dependencies — in editable mode:
+#
+#     pip install -e ".[dev]"   # drop [dev] if you don't need pytest
+#
+# This file is kept only as a familiar entry point; it installs the same thing.
+-e .[dev]

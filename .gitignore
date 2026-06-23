@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+output/
+.DS_Store
+.env
+
+# Python build / packaging artifacts
+*.egg-info/
+build/
+dist/
+
+# Personal data — not needed by cloners
+buildkit/
+desired_result_example/
+sample_input_data/
+sample_output/
+
+# Test fixtures: the author's lecture decks aren't committed (see tests/fixtures/README.md).
+# Everything here is ignored except the README explaining what to drop in.
+tests/fixtures/*
+!tests/fixtures/README.md

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "notetaker"
+version = "0.1.0"
+description = "Turn one lecture-slide PDF into a Markdown note in your personal style."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=2.43.0",   # LLM call via Structured Outputs (chat.completions.parse)
+    "pymupdf>=1.27.0",  # import fitz — all PDF parsing, rendering, cropping
+    "pydantic>=2.0",    # the Structured Outputs schema (Block / Note)
+    "python-dotenv>=1.0",  # optional: load OPENAI_API_KEY from a local .env file
+    "markdown>=3.5",    # Markdown -> self-contained HTML (images embedded) for OneNote
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+notetaker = "notetaker.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notetaker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
